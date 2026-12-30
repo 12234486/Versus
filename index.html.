@@ -1,0 +1,198 @@
+index.html
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>VERSUS</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;padding:24px;background:#0b1020;color:white;font-family:Arial,sans-serif}
+
+main{max-width:750px;margin:auto}
+
+h1{font-size:42px;letter-spacing:4px;color:#a99aff}
+
+h2{margin-top:30px}
+
+p{color:#aab5cc}
+
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+
+button,input{padding:15px;border-radius:12px;border:1px solid #34415d;font-size:16px}
+
+button{background:#19243a;color:white;cursor:pointer}
+
+button.active,button:hover{background:#6854c9}
+
+input{width:100%;background:#121c30;color:white;margin:8px 0}
+
+.card{background:#141e32;padding:20px;border-radius:18px;margin:18px 0}
+
+.primary{background:#8069ed;width:100%;font-weight:bold;margin-top:12px}
+
+#result{display:none}
+
+table{width:100%;border-collapse:collapse;margin-top:15px}
+
+td,th{padding:12px;border-bottom:1px solid #34415d;text-align:left}
+
+small{color:#aab5cc}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<h1>VERSUS.</h1>
+
+<p>Compare anything. Discover everything.</p>
+
+<div class="card">
+
+<h2>01 — Choose a category</h2>
+
+<div class="categories" id="categories">
+
+<button class="active" data-category="Phones">📱 Phones</button>
+
+<button data-category="Cars">🚗 Cars</button>
+
+<button data-category="Gaming PCs">🖥️ Gaming PCs</button>
+
+<button data-category="Gaming">🎮 Gaming</button>
+
+<button data-category="Currency">💱 Currency</button>
+
+<button data-category="Anything">✨ Anything</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>02 — Choose two things</h2>
+
+<small id="selected">Category: Phones</small>
+
+<input id="first" placeholder="First choice — e.g. iPhone 16 Pro">
+
+<input id="second" placeholder="Second choice — e.g. Samsung S25">
+
+<button class="primary" id="compare">COMPARE NOW →</button>
+
+</div>
+
+<div class="card" id="result">
+
+<h2>THE VERDICT</h2>
+
+<h3 id="title"></h3>
+
+<table>
+
+<thead><tr><th>Comparison</th><th>First</th><th>Second</th></tr></thead>
+
+<tbody id="rows"></tbody>
+
+</table>
+
+<p>Research both choices and add verified details before making a decision.</p>
+
+</div>
+
+</main>
+
+<script>
+
+let category="Phones";
+
+document.querySelectorAll("[data-category]").forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+category=button.dataset.category;
+
+document.querySelectorAll("[data-category]").forEach(b=>b.classList.remove("active"));
+
+button.classList.add("active");
+
+document.getElementById("selected").textContent="Category: "+category;
+
+});
+
+});
+
+document.getElementById("compare").addEventListener("click",()=>{
+
+const a=document.getElementById("first").value.trim();
+
+const b=document.getElementById("second").value.trim();
+
+if(!a||!b){
+
+alert("Please enter two choices!");
+
+return;
+
+}
+
+if(a.toLowerCase()===b.toLowerCase()){
+
+alert("Please choose two different things!");
+
+return;
+
+}
+
+document.getElementById("title").textContent=a+" VS "+b;
+
+const criteria={
+
+Phones:["Display","Camera","Performance","Battery","Price"],
+
+Cars:["Performance","Comfort","Safety","Efficiency","Price"],
+
+"Gaming PCs":["Graphics","Performance","Memory","Upgrade options","Price"],
+
+Gaming:["Performance","Game library","Features","Portability","Price"],
+
+Currency:["Currency","Exchange rate","Typical use","Availability","Stability"],
+
+Anything:["Quality","Performance","Features","Advantages","Price"]
+
+};
+
+document.getElementById("rows").innerHTML=
+
+criteria[category].map(item=>
+
+`<tr><td>${item}</td><td>—</td><td>—</td></tr>`
+
+).join("");
+
+const result=document.getElementById("result");
+
+result.style.display="block";
+
+result.scrollIntoView({behavior:"smooth"});
+
+});
+
+</script>
+
+</body>
+
+</html>
